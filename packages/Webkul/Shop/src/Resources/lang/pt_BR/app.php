@@ -599,6 +599,7 @@ return [
                         'sign-in' => 'Entrar',
                         'sign-up' => 'Cadastrar-se',
                         'submit' => 'Enviar',
+                        'view-all' => 'Ver Todos',
                         'welcome' => 'Bem-vindo',
                         'welcome-guest' => 'Bem-vindo convidado',
                         'wishlist' => 'Lista de desejos',

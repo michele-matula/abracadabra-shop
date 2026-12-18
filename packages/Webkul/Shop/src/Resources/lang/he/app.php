@@ -599,6 +599,7 @@ return [
                         'sign-in' => 'התחברות',
                         'sign-up' => 'הרשמה',
                         'submit' => 'שלח',
+                        'view-all' => 'צפה בהכול',
                         'welcome' => 'ברוך הבא',
                         'welcome-guest' => 'ברוך הבא אורח',
                         'wishlist' => 'רשימת משאלות',

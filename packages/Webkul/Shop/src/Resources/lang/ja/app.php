@@ -599,6 +599,7 @@ return [
                         'sign-in' => 'サインイン',
                         'sign-up' => 'サインアップ',
                         'submit' => '送信',
+                        'view-all' => 'すべて表示',
                         'welcome' => 'ようこそ',
                         'welcome-guest' => 'ゲストようこそ',
                         'wishlist' => 'ウィッシュリスト',

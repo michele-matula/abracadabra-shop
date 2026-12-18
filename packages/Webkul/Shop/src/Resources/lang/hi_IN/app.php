@@ -599,6 +599,7 @@ return [
                         'sign-in' => 'साइन इन',
                         'sign-up' => 'साइन अप',
                         'submit' => 'जमा करें',
+                        'view-all' => 'सभी देखें',
                         'welcome' => 'स्वागत है',
                         'welcome-guest' => 'अतिथि का स्वागत है',
                         'wishlist' => 'इच्छा सूची',

@@ -599,6 +599,7 @@ return [
                         'sign-in' => 'ورود',
                         'sign-up' => 'ثبت‌نام',
                         'submit' => 'ارسال',
+                        'view-all' => 'نمایش همه',
                         'welcome' => 'خوش آمدید',
                         'welcome-guest' => 'مهمان خوش آمدید',
                         'wishlist' => 'لیست علاقه‌مندی‌ها',

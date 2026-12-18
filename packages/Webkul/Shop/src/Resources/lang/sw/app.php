@@ -599,6 +599,7 @@ return [
                         'sign-in' => 'Ingia',
                         'sign-up' => 'Fungua Akaunti',
                         'submit' => 'Tuma',
+                        'view-all' => 'Angalia Zote',
                         'welcome' => 'Karibu',
                         'welcome-guest' => 'Karibu Mgeni',
                         'wishlist' => 'Orodha ya Matamanio',

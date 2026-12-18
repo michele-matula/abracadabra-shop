@@ -599,6 +599,7 @@ return [
                         'sign-in' => 'تسجيل الدخول',
                         'sign-up' => 'إنشاء حساب',
                         'submit' => 'إرسال',
+                        'view-all' => 'عرض الكل',
                         'welcome' => 'مرحبا',
                         'welcome-guest' => 'مرحبا بالزائر',
                         'wishlist' => 'قائمة الرغبات',

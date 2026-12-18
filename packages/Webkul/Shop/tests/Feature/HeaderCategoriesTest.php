@@ -11,7 +11,7 @@ use function Pest\Laravel\get;
  */
 function categoriesStorageKey(string $localeCode): string
 {
-    return 'categories:'.core()->getCurrentChannelCode().':'.$localeCode;
+    return 'categories:v2:'.core()->getCurrentChannelCode().':'.$localeCode;
 }
 
 /**

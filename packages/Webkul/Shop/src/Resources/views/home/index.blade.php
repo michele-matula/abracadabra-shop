@@ -23,7 +23,7 @@
 @push ('scripts')
     @if (! empty($categories))
         <script>
-            localStorage.setItem('categories:{{ $channel->code }}:{{ app()->getLocale() }}', JSON.stringify(@json($categories)));
+            localStorage.setItem('categories:v2:{{ $channel->code }}:{{ app()->getLocale() }}', JSON.stringify(@json($categories)));
         </script>
     @endif
 @endPush

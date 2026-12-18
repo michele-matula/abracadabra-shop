@@ -599,6 +599,7 @@ return [
                         'sign-in' => 'Sign In',
                         'sign-up' => 'Sign Up',
                         'submit' => 'Submit',
+                        'view-all' => 'View All',
                         'welcome' => 'Welcome',
                         'welcome-guest' => 'Welcome Guest',
                         'wishlist' => 'Wishlist',

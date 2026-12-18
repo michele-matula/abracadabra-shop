@@ -20,6 +20,7 @@ class CategoryTreeResource extends JsonResource
             'parent_id' => $this->parent_id,
             'name' => $this->name,
             'slug' => $this->slug,
+            'logo_url' => $this->logo_url,
             'url' => $this->url,
             'status' => $this->status,
             'children' => self::collection($this->children),

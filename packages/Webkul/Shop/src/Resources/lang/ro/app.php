@@ -599,6 +599,7 @@ return [
                         'sign-in' => 'Autentificare',
                         'sign-up' => 'Înregistrare',
                         'submit' => 'Trimite',
+                        'view-all' => 'Vezi tot',
                         'welcome' => 'Bun venit',
                         'welcome-guest' => 'Bun venit, vizitator',
                         'wishlist' => 'Lista de dorințe',

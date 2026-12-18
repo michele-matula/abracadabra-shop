@@ -599,6 +599,7 @@ return [
                         'sign-in' => 'Masuk',
                         'sign-up' => 'Daftar',
                         'submit' => 'Kirim',
+                        'view-all' => 'Lihat Semua',
                         'welcome' => 'Selamat Datang',
                         'welcome-guest' => 'Selamat Datang, Tamu',
                         'wishlist' => 'Daftar Keinginan',

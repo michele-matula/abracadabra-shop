@@ -599,6 +599,7 @@ return [
                         'sign-in' => 'Giriş Yap',
                         'sign-up' => 'Kayıt Ol',
                         'submit' => 'Gönder',
+                        'view-all' => 'Tümünü Gör',
                         'welcome' => 'Hoş Geldiniz',
                         'welcome-guest' => 'Hoş Geldiniz, Misafir',
                         'wishlist' => 'Dilek Listesi',

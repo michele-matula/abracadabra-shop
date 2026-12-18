@@ -305,9 +305,20 @@
             class="flex items-center"
             v-else-if="'{{ core()->getConfigData('general.design.categories.category_view') }}' !== 'sidebar'"
         >
+            <!-- Backdrop dimming the page while a mega menu is open -->
+            <Teleport to="body">
+                <div
+                    class="pointer-events-none fixed inset-0 z-9 bg-navyBlue/25 transition-opacity duration-200 max-lg:hidden"
+                    :class="activeCategoryId ? 'opacity-100' : 'opacity-0'"
+                    aria-hidden="true"
+                ></div>
+            </Teleport>
+
             <div
                 class="group relative flex h-19.25 items-center border-b-4 border-transparent hover:border-b-4 hover:border-navyBlue"
                 v-for="category in categories"
+                @mouseenter="openMegaMenu(category)"
+                @mouseleave="closeMegaMenu"
             >
                 <span>
                     <a
@@ -320,50 +331,106 @@
                 </span>
 
                 <div
-                    class="pointer-events-none absolute top-19.5 z-1 max-h-145 w-max max-w-315 translate-y-1 overflow-auto overflow-x-auto border border-b-0 border-l-0 border-r-0 border-t border-[#F3F3F3] bg-white p-9 opacity-0 shadow-[0_6px_6px_1px_rgba(0,0,0,.3)] transition duration-300 ease-out group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 group-hover:duration-200 group-hover:ease-in ltr:-left-9 rtl:-right-9"
+                    class="absolute top-19.5 z-1 max-h-[calc(100vh-7rem)] w-max max-w-315 overflow-y-auto rounded-b-2xl border-t border-[#F3F3F3] bg-white px-9 pt-7 pb-9 shadow-[0_18px_40px_rgba(6,12,59,0.18)] transition duration-200 ease-out group-focus-within:pointer-events-auto group-focus-within:translate-y-0 group-focus-within:opacity-100 ltr:-left-9 rtl:-right-9"
+                    :class="activeCategoryId === category.id ? 'pointer-events-auto translate-y-0 opacity-100' : 'pointer-events-none translate-y-1 opacity-0'"
                     data-mega-menu-dropdown
                     v-if="category.children && category.children.length"
                 >
-                    <div class="flex justify-between gap-x-17.5">
-                        <div
-                            class="grid w-full min-w-max max-w-37.5 flex-auto grid-cols-[1fr] content-start gap-5"
-                            v-for="pairCategoryChildren in pairCategoryChildren(category)"
-                        >
-                            <template v-for="secondLevelCategory in pairCategoryChildren">
-                                <p class="line-clamp-2 max-w-60 font-medium text-navyBlue wrap-anywhere">
-                                    <a
-                                        :href="secondLevelCategory.url"
-                                        :title="secondLevelCategory.name"
-                                    >
-                                        @{{ secondLevelCategory.name }}
-                                    </a>
-                                </p>
+                    <div class="mb-6 flex items-baseline justify-between gap-10 border-b border-zinc-100 pb-4">
+                        <p class="text-xl font-semibold text-navyBlue">
+                            @{{ category.name }}
+                        </p>
 
-                                <ul
-                                    class="grid grid-cols-[1fr] gap-3"
-                                    v-if="secondLevelCategory.children && secondLevelCategory.children.length"
-                                >
-                                    <li
-                                        class="line-clamp-2 max-w-60 text-sm font-medium text-zinc-500 wrap-anywhere"
-                                        v-for="thirdLevelCategory in secondLevelCategory.children"
-                                    >
-                                        <a
-                                            :href="thirdLevelCategory.url"
-                                            :title="thirdLevelCategory.name"
-                                        >
-                                            @{{ thirdLevelCategory.name }}
-                                        </a>
-                                    </li>
-                                </ul>
-                            </template>
-                        </div>
+                        <a
+                            class="flex items-center gap-1.5 text-sm font-medium text-navyBlue hover:underline"
+                            :href="category.url"
+                        >
+                            @lang('shop::app.components.layouts.header.desktop.bottom.view-all')
+
+                            <span class="icon-arrow-right text-lg rtl:icon-arrow-left"></span>
+                        </a>
                     </div>
+
+                    <ul
+                        class="grid gap-x-4.5 gap-y-6"
+                        :style="megaMenuGridStyle(category)"
+                    >
+                        <li
+                            v-for="secondLevelCategory in category.children"
+                            :key="secondLevelCategory.id"
+                        >
+                            <a
+                                class="group/tile flex flex-col gap-2.5 text-zinc-800 hover:text-navyBlue"
+                                :href="secondLevelCategory.url"
+                            >
+                                <span class="flex aspect-square items-center justify-center overflow-hidden rounded-2xl bg-[#F5F3EE] transition duration-200 group-hover/tile:-translate-y-0.5 group-hover/tile:shadow-[0_8px_18px_rgba(6,12,59,0.12)]">
+                                    <img
+                                        class="h-[82%] w-[82%] object-contain"
+                                        :src="secondLevelCategory.logo_url"
+                                        alt=""
+                                        loading="lazy"
+                                        v-if="secondLevelCategory.logo_url"
+                                    >
+
+                                    <span
+                                        class="text-2xl font-semibold text-[#8A7F6A]"
+                                        v-else
+                                    >
+                                        @{{ secondLevelCategory.name.charAt(0) }}
+                                    </span>
+                                </span>
+
+                                <span class="line-clamp-2 text-center text-sm font-medium wrap-anywhere">
+                                    @{{ secondLevelCategory.name }}
+                                </span>
+                            </a>
+
+                            <ul
+                                class="mt-2 grid gap-1.5 text-center"
+                                v-if="secondLevelCategory.children && secondLevelCategory.children.length"
+                            >
+                                <li
+                                    class="line-clamp-2 text-xs text-zinc-500 wrap-anywhere hover:text-navyBlue"
+                                    v-for="thirdLevelCategory in secondLevelCategory.children"
+                                    :key="thirdLevelCategory.id"
+                                >
+                                    <a :href="thirdLevelCategory.url">
+                                        @{{ thirdLevelCategory.name }}
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li>
+                            <a
+                                class="group/tile flex flex-col gap-2.5 text-navyBlue"
+                                :href="category.url"
+                            >
+                                <span class="flex aspect-square items-center justify-center rounded-2xl bg-[#EEF1FA] transition duration-200 group-hover/tile:-translate-y-0.5 group-hover/tile:shadow-[0_8px_18px_rgba(6,12,59,0.12)]">
+                                    <span class="icon-arrow-right text-3xl rtl:icon-arrow-left"></span>
+                                </span>
+
+                                <span class="line-clamp-2 text-center text-sm font-semibold">
+                                    @lang('shop::app.components.layouts.header.desktop.bottom.view-all')
+                                </span>
+                            </a>
+                        </li>
+                    </ul>
                 </div>
             </div>
         </div>
 
         <!-- Sidebar category layout -->
         <div v-else>
+            <!-- Backdrop dimming the page while a mega menu is open -->
+            <Teleport to="body">
+                <div
+                    class="pointer-events-none fixed inset-0 z-9 bg-navyBlue/25 transition-opacity duration-200 max-lg:hidden"
+                    :class="activeCategoryId ? 'opacity-100' : 'opacity-0'"
+                    aria-hidden="true"
+                ></div>
+            </Teleport>
+
             <!-- Categories Navigation -->
             <div class="flex items-center">
                 <!-- "All" button for opening the category drawer -->
@@ -382,6 +449,8 @@
                 <div
                     class="group relative flex h-19.25 items-center border-b-4 border-transparent hover:border-b-4 hover:border-navyBlue"
                     v-for="category in categories.slice(0, 4)"
+                    @mouseenter="openMegaMenu(category)"
+                    @mouseleave="closeMegaMenu"
                 >
                     <span>
                         <a
@@ -395,42 +464,91 @@
 
                     <!-- Dropdown for each category -->
                     <div
-                        class="pointer-events-none absolute top-19.5 z-1 max-h-145 w-max max-w-315 translate-y-1 overflow-auto overflow-x-auto border border-b-0 border-l-0 border-r-0 border-t border-[#F3F3F3] bg-white p-9 opacity-0 shadow-[0_6px_6px_1px_rgba(0,0,0,.3)] transition duration-300 ease-out group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 group-hover:duration-200 group-hover:ease-in ltr:-left-9 rtl:-right-9 flex justify-between gap-x-17.5"
+                        class="absolute top-19.5 z-1 max-h-[calc(100vh-7rem)] w-max max-w-315 overflow-y-auto rounded-b-2xl border-t border-[#F3F3F3] bg-white px-9 pt-7 pb-9 shadow-[0_18px_40px_rgba(6,12,59,0.18)] transition duration-200 ease-out group-focus-within:pointer-events-auto group-focus-within:translate-y-0 group-focus-within:opacity-100 ltr:-left-9 rtl:-right-9"
+                        :class="activeCategoryId === category.id ? 'pointer-events-auto translate-y-0 opacity-100' : 'pointer-events-none translate-y-1 opacity-0'"
                         data-mega-menu-dropdown
                         v-if="category.children && category.children.length"
                     >
-                        <div
-                            class="grid w-full min-w-max max-w-37.5 flex-auto grid-cols-[1fr] content-start gap-5"
-                            v-for="pairCategoryChildren in pairCategoryChildren(category)"
+                        <div class="mb-6 flex items-baseline justify-between gap-10 border-b border-zinc-100 pb-4">
+                            <p class="text-xl font-semibold text-navyBlue">
+                                @{{ category.name }}
+                            </p>
+
+                            <a
+                                class="flex items-center gap-1.5 text-sm font-medium text-navyBlue hover:underline"
+                                :href="category.url"
+                            >
+                                @lang('shop::app.components.layouts.header.desktop.bottom.view-all')
+
+                                <span class="icon-arrow-right text-lg rtl:icon-arrow-left"></span>
+                            </a>
+                        </div>
+
+                        <ul
+                            class="grid gap-x-4.5 gap-y-6"
+                            :style="megaMenuGridStyle(category)"
                         >
-                            <template v-for="secondLevelCategory in pairCategoryChildren">
-                                <p class="line-clamp-2 max-w-60 font-medium text-navyBlue wrap-anywhere">
-                                    <a
-                                        :href="secondLevelCategory.url"
-                                        :title="secondLevelCategory.name"
-                                    >
+                            <li
+                                v-for="secondLevelCategory in category.children"
+                                :key="secondLevelCategory.id"
+                            >
+                                <a
+                                    class="group/tile flex flex-col gap-2.5 text-zinc-800 hover:text-navyBlue"
+                                    :href="secondLevelCategory.url"
+                                >
+                                    <span class="flex aspect-square items-center justify-center overflow-hidden rounded-2xl bg-[#F5F3EE] transition duration-200 group-hover/tile:-translate-y-0.5 group-hover/tile:shadow-[0_8px_18px_rgba(6,12,59,0.12)]">
+                                        <img
+                                            class="h-[82%] w-[82%] object-contain"
+                                            :src="secondLevelCategory.logo_url"
+                                            alt=""
+                                            loading="lazy"
+                                            v-if="secondLevelCategory.logo_url"
+                                        >
+
+                                        <span
+                                            class="text-2xl font-semibold text-[#8A7F6A]"
+                                            v-else
+                                        >
+                                            @{{ secondLevelCategory.name.charAt(0) }}
+                                        </span>
+                                    </span>
+
+                                    <span class="line-clamp-2 text-center text-sm font-medium wrap-anywhere">
                                         @{{ secondLevelCategory.name }}
-                                    </a>
-                                </p>
+                                    </span>
+                                </a>
 
                                 <ul
-                                    class="grid grid-cols-[1fr] gap-3"
+                                    class="mt-2 grid gap-1.5 text-center"
                                     v-if="secondLevelCategory.children && secondLevelCategory.children.length"
                                 >
                                     <li
-                                        class="line-clamp-2 max-w-60 text-sm font-medium text-zinc-500 wrap-anywhere"
+                                        class="line-clamp-2 text-xs text-zinc-500 wrap-anywhere hover:text-navyBlue"
                                         v-for="thirdLevelCategory in secondLevelCategory.children"
+                                        :key="thirdLevelCategory.id"
                                     >
-                                        <a
-                                            :href="thirdLevelCategory.url"
-                                            :title="thirdLevelCategory.name"
-                                        >
+                                        <a :href="thirdLevelCategory.url">
                                             @{{ thirdLevelCategory.name }}
                                         </a>
                                     </li>
                                 </ul>
-                            </template>
-                        </div>
+                            </li>
+
+                            <li>
+                                <a
+                                    class="group/tile flex flex-col gap-2.5 text-navyBlue"
+                                    :href="category.url"
+                                >
+                                    <span class="flex aspect-square items-center justify-center rounded-2xl bg-[#EEF1FA] transition duration-200 group-hover/tile:-translate-y-0.5 group-hover/tile:shadow-[0_8px_18px_rgba(6,12,59,0.12)]">
+                                        <span class="icon-arrow-right text-3xl rtl:icon-arrow-left"></span>
+                                    </span>
+
+                                    <span class="line-clamp-2 text-center text-sm font-semibold">
+                                        @lang('shop::app.components.layouts.header.desktop.bottom.view-all')
+                                    </span>
+                                </a>
+                            </li>
+                        </ul>
                     </div>
                 </div>
             </div>
@@ -565,7 +683,10 @@
                     isDrawerActive: false,
                     currentViewLevel: 'main',
                     currentSecondLevelCategory: null,
-                    currentParentCategory: null
+                    currentParentCategory: null,
+                    activeCategoryId: null,
+                    megaMenuTimer: null,
+                    viewportWidth: document.documentElement.clientWidth,
                 }
             },
 
@@ -574,7 +695,7 @@
                  * The key the category tree is kept under in the browser, one per channel and locale.
                  */
                 categoriesStorageKey() {
-                    return "categories:{{ core()->getCurrentChannelCode() }}:{{ app()->getLocale() }}";
+                    return "categories:v2:{{ core()->getCurrentChannelCode() }}:{{ app()->getLocale() }}";
                 },
             },
 
@@ -586,6 +707,8 @@
 
             beforeUnmount() {
                 window.removeEventListener('resize', this.positionMegaMenus);
+
+                clearTimeout(this.megaMenuTimer);
             },
 
             methods: {
@@ -627,20 +750,48 @@
                 },
 
                 /**
-                 * Split a category's children into pairs, one pair to each column of its mega menu.
+                 * Open a category's mega menu after a short pause, or at once when another one is already open.
                  */
-                pairCategoryChildren(category) {
-                    if (! category.children) {
-                        return [];
+                openMegaMenu(category) {
+                    clearTimeout(this.megaMenuTimer);
+
+                    if (! category.children?.length) {
+                        this.activeCategoryId = null;
+
+                        return;
                     }
 
-                    return category.children.reduce((result, value, index, array) => {
-                        if (index % 2 === 0) {
-                            result.push(array.slice(index, index + 2));
-                        }
+                    if (this.activeCategoryId) {
+                        this.activeCategoryId = category.id;
 
-                        return result;
-                    }, []);
+                        return;
+                    }
+
+                    this.megaMenuTimer = setTimeout(() => this.activeCategoryId = category.id, 120);
+                },
+
+                /**
+                 * Close the open mega menu after a short pause, so a pointer crossing a gap does not shut it.
+                 */
+                closeMegaMenu() {
+                    clearTimeout(this.megaMenuTimer);
+
+                    this.megaMenuTimer = setTimeout(() => this.activeCategoryId = null, 150);
+                },
+
+                /**
+                 * Lay a mega menu's tiles out in as many columns as its children need and the viewport allows.
+                 */
+                megaMenuGridStyle(category) {
+                    const TILE = 144;
+                    const GAP = 18;
+                    const CHROME = 96;
+
+                    const fit = Math.floor((this.viewportWidth - CHROME + GAP) / (TILE + GAP));
+
+                    const columns = Math.max(1, Math.min(category.children.length + 1, 7, fit));
+
+                    return { gridTemplateColumns: `repeat(${columns}, ${TILE}px)` };
                 },
 
                 /**
@@ -697,6 +848,8 @@
                 positionMegaMenus() {
                     const MARGIN = 12;
                     const viewport = document.documentElement.clientWidth;
+
+                    this.viewportWidth = viewport;
 
                     (this.$el.querySelectorAll?.('[data-mega-menu-dropdown]') ?? []).forEach(dropdown => {
                         const edge = getComputedStyle(dropdown).direction === 'rtl' ? 'right' : 'left';

@@ -599,6 +599,7 @@ return [
                         'sign-in' => '登录',
                         'sign-up' => '注册',
                         'submit' => '提交',
+                        'view-all' => '查看全部',
                         'welcome' => '欢迎',
                         'welcome-guest' => '欢迎访问者',
                         'wishlist' => '愿望清单',

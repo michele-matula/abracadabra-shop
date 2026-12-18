@@ -599,6 +599,7 @@ return [
                         'sign-in' => 'Inicia sessió',
                         'sign-up' => 'Registra’t',
                         'submit' => 'Envia',
+                        'view-all' => 'Veure tot',
                         'welcome' => 'Benvingut',
                         'welcome-guest' => 'Benvingut convidat',
                         'wishlist' => 'Llista de desitjos',

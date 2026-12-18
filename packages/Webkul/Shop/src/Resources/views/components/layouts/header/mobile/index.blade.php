@@ -543,7 +543,7 @@
                  * The key the category tree is kept under in the browser, one per channel and locale.
                  */
                 categoriesStorageKey() {
-                    return "categories:{{ core()->getCurrentChannelCode() }}:{{ app()->getLocale() }}";
+                    return "categories:v2:{{ core()->getCurrentChannelCode() }}:{{ app()->getLocale() }}";
                 },
             },
 
