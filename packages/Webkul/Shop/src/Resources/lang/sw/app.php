@@ -1053,10 +1053,12 @@ return [
         ],
 
         'view' => [
+            'all' => 'Zote',
             'empty' => 'Hakuna bidhaa zinazopatikana katika jamii hii',
             'load-more' => 'Onyesha Zaidi',
             'read-less' => 'Soma Kidogo',
             'read-more' => 'Soma Zaidi',
+            'subcategories' => 'Kategoria Ndogo',
         ],
     ],
 

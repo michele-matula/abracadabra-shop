@@ -1053,10 +1053,12 @@ return [
         ],
 
         'view' => [
+            'all' => 'すべて',
             'empty' => 'このカテゴリには利用可能な製品がありません',
             'load-more' => 'さらに読み込む',
             'read-less' => '閉じる',
             'read-more' => '続きを読む',
+            'subcategories' => 'サブカテゴリー',
         ],
     ],
 

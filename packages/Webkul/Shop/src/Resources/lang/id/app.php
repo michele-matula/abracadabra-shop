@@ -1053,10 +1053,12 @@ return [
         ],
 
         'view' => [
+            'all' => 'Semua',
             'empty' => 'Tidak ada produk dalam kategori ini',
             'load-more' => 'Muat Lebih Banyak',
             'read-less' => 'Tampilkan Lebih Sedikit',
             'read-more' => 'Baca Selengkapnya',
+            'subcategories' => 'Subkategori',
         ],
     ],
 

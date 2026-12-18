@@ -1053,10 +1053,12 @@ return [
         ],
 
         'view' => [
+            'all' => 'All',
             'empty' => 'No products available in this category',
             'load-more' => 'Load More',
             'read-less' => 'Read Less',
             'read-more' => 'Read More',
+            'subcategories' => 'Subcategories',
         ],
     ],
 

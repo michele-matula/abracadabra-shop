@@ -4,7 +4,9 @@ namespace Webkul\Shop\Http\Controllers;
 
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\View\View;
+use Webkul\Category\Contracts\Category;
 use Webkul\Category\Repositories\CategoryRepository;
 use Webkul\Marketing\Repositories\URLRewriteRepository;
 use Webkul\Product\Enums\SearchContextEnum;
@@ -58,6 +60,7 @@ class ProductsCategoriesProxyController extends Controller
 
             return view('shop::categories.view', [
                 'category' => $category,
+                ...$this->subcategoryNavigation($category),
                 'params' => [
                     'sort' => $request->query('sort'),
                     'limit' => $request->query('limit'),
@@ -113,6 +116,43 @@ class ProductsCategoriesProxyController extends Controller
         }
 
         abort(404);
+    }
+
+    /**
+     * Pick the category whose visible children the page lists as quick links: the category itself, or its parent when
+     * it has none, so a subcategory lists its siblings. A child of the channel root has no siblings to list.
+     */
+    protected function subcategoryNavigation(Category $category): array
+    {
+        $children = $this->linkableChildren($category);
+
+        if ($children->isNotEmpty()) {
+            return ['subcategoryParent' => $category, 'subcategories' => $children];
+        }
+
+        $parent = $category->parent_id != core()->getCurrentChannel()->root_category_id
+            ? $this->categoryRepository->find($category->parent_id)
+            : null;
+
+        if (
+            ! $parent?->status
+            || ! is_string($parent->url)
+        ) {
+            return ['subcategoryParent' => null, 'subcategories' => collect()];
+        }
+
+        return ['subcategoryParent' => $parent, 'subcategories' => $this->linkableChildren($parent)];
+    }
+
+    /**
+     * The visible children of a category that have a storefront url in the current locale.
+     */
+    protected function linkableChildren(Category $category): Collection
+    {
+        return $this->categoryRepository
+            ->getVisibleCategoryTree($category->id)
+            ->filter(fn ($child) => is_string($child->url))
+            ->values();
     }
 
     /**

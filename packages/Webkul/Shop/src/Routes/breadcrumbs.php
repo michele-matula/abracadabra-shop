@@ -97,6 +97,21 @@ Breadcrumbs::for('product', function (BreadcrumbTrail $trail, $entity) {
     $trail->push($entity->name ?? '', route('shop.product_or_category.index', $entity->url_key));
 });
 
+// Home > Parent Category > Category
+Breadcrumbs::for('category', function (BreadcrumbTrail $trail, $entity) {
+    if (
+        $entity->parent
+        && $entity->parent->parent_id
+        && $entity->parent_id != core()->getCurrentChannel()->root_category_id
+    ) {
+        $trail->parent('category', $entity->parent);
+    } else {
+        $trail->parent('home');
+    }
+
+    $trail->push($entity->name ?? '', is_string($entity->url) ? $entity->url : null);
+});
+
 // Home > RMA
 Breadcrumbs::for('rma', function (BreadcrumbTrail $trail) {
     $trail->parent('account');

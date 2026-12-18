@@ -40,6 +40,24 @@
 
     {!! view_render_event('bagisto.shop.categories.view.banner_path.after') !!}
 
+    <!-- Category Heading -->
+    <div class="container px-15 max-lg:px-8 max-md:px-4">
+        @if (core()->getConfigData('general.general.breadcrumbs.shop'))
+            <x-shop::breadcrumbs
+                name="category"
+                :entity="$category"
+            />
+        @endif
+
+        <h1 class="mt-6 font-dmserif text-4xl max-md:mt-4 max-md:text-3xl max-sm:text-2xl">
+            {{ $category->name }}
+        </h1>
+
+        @if (($subcategories ?? collect())->isNotEmpty())
+            @include('shop::categories.subcategories')
+        @endif
+    </div>
+
     @php
         $isDescriptionBelowProducts = core()->getConfigData('catalog.products.category_view_page.description_position') === 'bottom';
     @endphp
