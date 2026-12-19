@@ -55,6 +55,22 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Demo Access
+    |--------------------------------------------------------------------------
+    |
+    | When a demo password is set, every page asks for these credentials with
+    | HTTP basic authentication and tells search engines not to index it, so
+    | a store shared for a preview stays private.
+    |
+    */
+
+    'demo' => [
+        'username' => env('DEMO_USERNAME', 'demo'),
+        'password' => env('DEMO_PASSWORD'),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Application URL
     |--------------------------------------------------------------------------
     |

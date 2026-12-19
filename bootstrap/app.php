@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\EncryptCookies;
+use App\Http\Middleware\ProtectDemo;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Cookie\Middleware\EncryptCookies as BaseEncryptCookies;
 use Illuminate\Foundation\Application;
@@ -26,6 +27,8 @@ return Application::configure(basePath: dirname(__DIR__))
          * As of now, this has been added in the Admin and Shop providers. I will look for a better approach in Laravel 11 for this.
          */
         $middleware->remove(PreventRequestsDuringMaintenance::class);
+
+        $middleware->prepend(ProtectDemo::class);
 
         /**
          * Remove the default Laravel middleware that converts empty strings to null. First, handle all nullable cases,
